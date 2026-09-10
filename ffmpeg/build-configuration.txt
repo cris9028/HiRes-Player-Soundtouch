@@ -1,0 +1,79 @@
+Configurazione di build di FFmpeg — estratta dai binari spediti nell'APK
+=======================================================================
+
+Questi flag non sono dichiarati a mano: sono stati letti direttamente dalla
+stringa di configurazione incorporata in lib/arm64-v8a/libavcodec.so dentro
+l'APK di rilascio di HiRes Player. Chiunque può rifare la stessa verifica su
+una copia dell'APK.
+
+Libreria e versione
+-------------------
+libavcodec 60.3.100  ->  FFmpeg 6.0
+Marcatore di licenza incorporato: "LGPL version 3 or later"
+
+Flag di ./configure (arm64-v8a)
+-------------------------------
+--arch=aarch64
+--cc=aarch64-linux-android24-clang
+--cxx=aarch64-linux-android24-clang
+--cpu=armv8-a
+--cross-prefix=aarch64-linux-android-
+--target-os=android
+--sysroot=/
+--prefix=/
+
+--enable-cross-compile
+--enable-asm
+--enable-inline-asm
+--enable-neon
+--enable-optimizations
+--enable-pic
+--enable-pthreads
+--enable-shared
+--enable-small
+--enable-swscale
+--enable-jni
+--enable-mediacodec
+--enable-v4l2-m2m
+--enable-openssl
+--enable-zlib
+--enable-debug
+--enable-version3
+
+--disable-static
+--disable-autodetect
+--disable-programs
+--disable-doc
+--disable-htmlpages
+--disable-manpages
+--disable-podpages
+--disable-txtpages
+--disable-postproc
+--disable-stripping
+--disable-alsa
+--disable-appkit
+--disable-audiotoolbox
+--disable-videotoolbox
+--disable-securetransport
+--disable-schannel
+--disable-sdl2
+--disable-sndio
+--disable-xlib
+--disable-vaapi
+--disable-vdpau
+--disable-cuda
+--disable-cuvid
+--disable-nvenc
+--disable-indev=fbdev
+--disable-outdev=fbdev
+--disable-neon-clobber-test
+--disable-xmm-clobber-test
+
+Nota sulla licenza
+------------------
+NON compaiono ne' --enable-gpl ne' --enable-nonfree. E' presente
+--enable-version3. La build distribuita e' quindi LGPL v3, non GPL: nessun
+componente GPL (x264, x265, libmp3lame in modalita' GPL, ecc.) e' incluso.
+
+ABI distribuite dall'app: arm64-v8a e armeabi-v7a. Per armeabi-v7a i flag sono
+gli stessi con --arch=arm --cpu=armv7-a e le librerie hanno il suffisso _neon.
